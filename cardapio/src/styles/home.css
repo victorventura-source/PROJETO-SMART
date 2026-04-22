@@ -1,0 +1,225 @@
+#home {
+    display: flex;
+    min-height: calc(100vh - 91px);
+    position: relative;
+}
+
+#cta {
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 5%;
+}
+
+#cta .title {
+    font-size: 4rem;
+    color: var(--color-neutral-1);;
+}
+
+#cta .title span {
+    color: var(--color-primary-6);
+}
+
+#cta .description {
+    font-size: 1.2rem;
+}
+
+#cta_buttons {
+    display: flex;
+    gap: 24px;
+}
+
+#cta_buttons a {
+    text-decoration: none;
+    color: var(--color-neutral-1);;
+}
+
+#phone_button {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 8px 14px;
+    font-weight: 500;
+    box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+}
+
+#phone_button button {
+    box-shadow: none;
+}
+
+#banner {
+    display: flex;
+    align-items: start;
+    justify-content: end;
+    width: 70%;
+    z-index: 2;
+}
+
+#banner img {
+    height: 60%;
+    width: fit-content;
+}
+  
+/* =========================
+   🎬 VÍDEOS - SMART PIZZARIA
+   ========================= */
+
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+/* CARD DOS VÍDEOS */
+.video-card {
+    background: #141414;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+/* 🔥 TAMANHO PADRÃO (NUNCA MAIS DESORGANIZA) */
+.video-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+/* VÍDEO LIMPO E PADRÃO */
+.video-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* TEXTO (se quiser usar depois) */
+.video-info {
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+    background: #0f0f0f;
+    color: white;
+}
+
+/* ✨ HOVER PROFISSIONAL */
+.video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(255,0,0,0.35);
+}
+
+
+/* delay para efeito em sequência */
+.dish:nth-child(1) { animation-delay: 0.1s; }
+.dish:nth-child(2) { animation-delay: 0.2s; }
+.dish:nth-child(3) { animation-delay: 0.3s; }
+.dish:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes entrarPizza {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+
+}
+
+.dish {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.5s ease forwards;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* entrada em sequência */
+.dish:nth-child(1) { animation-delay: 0.1s; }
+.dish:nth-child(2) { animation-delay: 0.2s; }
+.dish:nth-child(3) { animation-delay: 0.3s; }
+.dish:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* hover limpo estilo app */
+.dish:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* imagem da pizza */
+.dish-image {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* giro suave */
+.dish:hover .dish-image {
+    transform: rotate(8deg) scale(1.05);
+}
+
+.dish-image {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    /* rotação contínua */
+    animation: girarPizza 8s linear infinite;
+
+    /* suavidade */
+    transition: transform 0.3s ease;
+}
+
+/* animação de rotação */
+@keyframes girarPizza {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ✋ pausa quando passa o mouse */
+.dish:hover .dish-image {
+    animation-play-state: paused;
+    transform: scale(1.08);
+}
+
+@media screen and (max-width: 1170px) {
+    #home {
+        min-height: 100%;
+        padding-top: 0px;
+    }
+
+    #banner,
+    #banner img,
+    #home .shape {
+        display: none;
+    }
+
+    #cta {
+        width: 100%;
+        text-align: center;
+        align-items: center;
+    }
+}
+
+@media screen and (max-width: 450px) {
+    #phone_button button {
+        display: none;
+    }
+}
